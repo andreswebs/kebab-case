@@ -1,0 +1,38 @@
+---
+name: CI
+
+on:
+  pull_request: {}
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: build & validate
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      # Go version is taken from go.mod so CI tracks the module's declared
+      # toolchain instead of a hardcoded value that can drift.
+      - name: Set up Go
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: go.mod
+          cache-dependency-path: go.sum
+
+      # `make validate` shells out to golangci-lint, so install it on PATH pinned
+      # to the version developers run locally (see .golangci.yml, a v2 config).
+      - name: Install golangci-lint
+        uses: golangci/golangci-lint-action@ba0d7d2ec06a0ea1cb5fa41b2e4a3ab91d21278a # v9.3.0
+        with:
+          version: v2.16.0
+          install-only: true
+
+      # The full quality gate: fmt-check, vet, lint, test, then compile.
+      - name: Build & validate
+        run: make build

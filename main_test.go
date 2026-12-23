@@ -24,6 +24,21 @@ func TestFormat(t *testing.T) {
 		{"userID", "user-id"},
 		{"AAAbbb", "aaabbb"},
 		{"(test) case", "test-case"},
+		{"__init__", "init"},
+		{"!!!", ""},
+		{"_private name_", "private-name"},
+		{"Été", "ete"},
+		{"Ünïcode Straße", "unicode-strasse"},
+		{"Ångström Çà", "angstrom-ca"},
+		{"cafe\u0301 NFD", "cafe-nfd"},
+		{"Smørrebrød Łódź", "smorrebrod-lodz"},
+		{"Æther Œuvre", "aether-oeuvre"},
+		{"Þór Đà Nẵng", "thor-da-nang"},
+		{"déjàVu", "deja-vu"},
+		{"Привет Мир", "привет-мир"},
+		{"Трои\u0306ка", "тро\u0439ка"},
+		{"ไม้ ไทย", "ไม้-ไทย"},
+		{"日本 語", "日本-語"},
 	}
 	for _, i := range cases {
 		in := i[0]
